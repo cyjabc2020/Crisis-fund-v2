@@ -1,0 +1,11 @@
+# Figure regeneration + analysis (no API access needed):
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+
+# Running new LLM experiments additionally requires the relevant provider SDK
+# and a matching API key (OPENAI_API_KEY / ANTHROPIC_API_KEY / REPLICATE_API_TOKEN):
+#   openai
+#   anthropic
+#   replicate
+#   python-dotenv
