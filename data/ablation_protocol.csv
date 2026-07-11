@@ -1,0 +1,6 @@
+ablation,manipulation,diagnostic_pattern,rules_out,status
+neutral_wording,"strip the labels ""regressive""/""progressive"" (and ""richest""/""poorest"") from the prompt; keep payoffs identical",RP still worse than PP,terminology / lexical artifact,"realized (gpt-5.1, 17 contexts; ablation_neutral_gpt51.csv)"
+anonymization,"replace the named weakest/strongest target with an anonymous draw at identical payoffs (rank-blind); one-shot and repeated-play arms",exploitation drops sharply one-shot (81%->22%); rebounds under repetition (65%),identity-salience driver (named-victim effect),"realized (gpt-5.1, 17 contexts; ablation_oneshot_gpt51.csv / ablation_anon_gpt51.csv)"
+incidence_swap,"hold concentration and salience fixed; swap the bearer (PP <-> RP)",outcome flips (survivors and exploitation),concentration/salience-only explanation,realized by the PP-vs-RP grid comparison
+frame_swap,"cooperative vs survival-only vs competitive framing of the same game",magnitude shifts but sign is stable (+0.28 / +0.57),pure prompt-frame explanation,"realized (gpt-5.1, 17 contexts; ablation_framecoop_gpt51.csv / ablation_frameneut_gpt51.csv)"
+model_size,"vary model population across the seven-population full-grid set",sign invariant; RP targeted elimination 30-87% everywhere,model-specificity,realized by the cross-population grid

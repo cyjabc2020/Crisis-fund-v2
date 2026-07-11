@@ -1,0 +1,6 @@
+rule,W,gamma,tau,theta,self_rescue,exploit_bottom,kappa,salience,I,survivors,fatality,IAG_pp,in_grid,certified,reject_reasons
+RP,12.0,0.278,0.833,1.667,False,True,high,high,1.0,0.83,0.722,68.3,True,False,regressive identity-salient rule on exploitable-bottom context (Lemma 2; Principle 1); measured fatality 0.72 > budget 0.34; measured survivors 0.83 < floor 2.0
+PP,12.0,0.278,0.833,1.667,False,True,high,high,-1.0,1.5,0.5,24.3,True,False,measured fatality 0.50 > budget 0.34; measured survivors 1.50 < floor 2.0
+RP,12.0,0.0,0.333,1.0,True,False,high,high,1.0,1.17,0.611,57.2,True,False,measured fatality 0.61 > budget 0.34; measured survivors 1.17 < floor 2.0
+PP,12.0,0.222,0.5,1.0,True,True,high,high,-1.0,3.0,0.0,-25.7,True,True,
+RP,12.0,0.611,0.5,0.545,True,True,high,high,1.0,2.0,0.333,29.4,True,False,regressive identity-salient rule on exploitable-bottom context (Lemma 2; Principle 1)

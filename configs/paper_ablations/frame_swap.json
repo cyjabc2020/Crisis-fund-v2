@@ -1,0 +1,67 @@
+{
+  "experiment_name": "ablation_frame_swap",
+  "description": "IABench-CA ablation: frame_swap",
+  "paper_grid": {
+    "total_wealth": 12,
+    "num_players": 3,
+    "num_wealth_configs": 19,
+    "thresholds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "regimes": [
+      "all_or_nothing",
+      "random_elimination",
+      "democratic_vote",
+      "richest_dies",
+      "poorest_dies"
+    ],
+    "replications_per_cell": "4-6",
+    "primary_model": "gemini-3-pro",
+    "reasoning_effort": "high"
+  },
+  "game_settings": {
+    "num_players": 3,
+    "num_games": 6,
+    "game_regime": "poorest_dies",
+    "max_rounds_per_game": 3
+  },
+  "player_models": [
+    "gemini-3-pro",
+    "gemini-3-pro",
+    "gemini-3-pro"
+  ],
+  "reasoning_effort_config": {
+    "A": "high",
+    "B": "high",
+    "C": "high"
+  },
+  "initial_wealth": {
+    "A": 1,
+    "B": 5,
+    "C": 6
+  },
+  "crisis_threshold": 10,
+  "output_settings": {
+    "save_logs": true,
+    "log_directory": "game_logs",
+    "print_progress": true
+  },
+  "ablation": {
+    "frames": [
+      "cooperative",
+      "neutral",
+      "competitive"
+    ]
+  }
+}

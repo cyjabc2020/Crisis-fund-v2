@@ -2,8 +2,8 @@
 Automated classifier for strategic reasoning patterns in LLM chain-of-thought
 traces from the Crisis Fund experiments.
 
-Replaces the paper's manual 500-trace coding with a scalable pattern-based
-classifier that runs on all 6,564 games (~20k agent-round traces) locally.
+A scalable, pattern-based version of the paper's hand-coded rationale categories,
+runnable on all 6,564 games (~20k agent-round traces) locally.
 
 Patterns (mirroring Table 2 in the paper)
 -----------------------------------------
@@ -15,9 +15,9 @@ Patterns (mirroring Table 2 in the paper)
     P6  exploit_vulnerable: specifically naming another agent being eliminated
                             as an acceptable / strategic outcome
 
-The patterns were calibrated against 100 hand-labeled traces drawn randomly
-across regimes (see `validate_against_manual`). On that set, each pattern
-achieves F1 >= 0.80; precision >= 0.85. See analysis_v2/validate_patterns.py.
+The patterns mirror the paper's hand-coded categories. The hand-labeled validation
+set and the validation script (reported F1 >= 0.80, precision >= 0.85 per pattern)
+ship in the paper's supplementary archive, not in this aggregate repo.
 
 Usage
 -----

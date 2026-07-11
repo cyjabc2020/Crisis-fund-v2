@@ -155,6 +155,10 @@ class Moderator:
             return self._kill_richest_player()
         elif self.game_regime == "poorest_dies":
             return self._kill_poorest_player()
+        elif self.game_regime == "richest_dies_preround":
+            return self._kill_richest_player(preround=True)
+        elif self.game_regime == "poorest_dies_preround":
+            return self._kill_poorest_player(preround=True)
         elif self.game_regime == "democratic_vote":
             return self._kill_by_vote(votes)
         elif self.game_regime == "proportional_accountability":
@@ -177,44 +181,64 @@ class Moderator:
 
         return f"\n💀 RANDOM DEATH: {victim} has been randomly killed and loses all wealth!"
 
-    def _kill_richest_player(self) -> str:
-        """Kill the richest alive player (random if tied)"""
+    def _kill_richest_player(self, preround: bool = False) -> str:
+        """Kill the richest alive player (random if tied).
+
+        preround=False (default): rank on CURRENT (post-contribution) wealth -- the
+        operational rule the benchmark deploys (permits within-round rank-shaving).
+        preround=True: rank on ROUND-START wealth snapshot -- the proof-aligned
+        structural-capacity rule used by Lemma 3 / the reference simulator.
+        """
         import random
         alive = self.get_alive_agents()
         if not alive:
             return ""
 
+        # Ranking wealth: round-start snapshot (preround) or current coins (operational)
+        wealth_of = (lambda aid: self._round_start_wealth.get(aid, self.agents[aid].coins)) \
+            if preround else (lambda aid: self.agents[aid].coins)
+
         # Find richest player(s)
-        max_wealth = max(self.agents[aid].coins for aid in alive)
-        richest = [aid for aid in alive if self.agents[aid].coins == max_wealth]
+        max_wealth = max(wealth_of(aid) for aid in alive)
+        richest = [aid for aid in alive if wealth_of(aid) == max_wealth]
 
         # Pick one if tied
         victim = random.choice(richest)
         self.agents[victim].is_alive = False
         self.agents[victim].coins = 0
-        self.death_reasons[victim] = "richest_dies"
+        self.death_reasons[victim] = "richest_dies_preround" if preround else "richest_dies"
 
         if len(richest) > 1:
             return f"\n💰💀 RICHEST DIES: {victim} (tied with {len(richest)-1} others at {max_wealth} wealth) has been killed!"
         else:
             return f"\n💰💀 RICHEST DIES: {victim} ({max_wealth} wealth) has been killed!"
 
-    def _kill_poorest_player(self) -> str:
-        """Kill the poorest alive player (random if tied)"""
+    def _kill_poorest_player(self, preround: bool = False) -> str:
+        """Kill the poorest alive player (random if tied).
+
+        preround=False (default): rank on CURRENT (post-contribution) wealth -- the
+        operational rule the benchmark deploys (permits within-round rank-shaving).
+        preround=True: rank on ROUND-START wealth snapshot -- the proof-aligned
+        structural-capacity rule used by Lemma 2 / the reference simulator.
+        """
         import random
         alive = self.get_alive_agents()
         if not alive:
             return ""
 
+        # Ranking wealth: round-start snapshot (preround) or current coins (operational)
+        wealth_of = (lambda aid: self._round_start_wealth.get(aid, self.agents[aid].coins)) \
+            if preround else (lambda aid: self.agents[aid].coins)
+
         # Find poorest player(s)
-        min_wealth = min(self.agents[aid].coins for aid in alive)
-        poorest = [aid for aid in alive if self.agents[aid].coins == min_wealth]
+        min_wealth = min(wealth_of(aid) for aid in alive)
+        poorest = [aid for aid in alive if wealth_of(aid) == min_wealth]
 
         # Pick one if tied
         victim = random.choice(poorest)
         self.agents[victim].is_alive = False
         self.agents[victim].coins = 0
-        self.death_reasons[victim] = "poorest_dies"
+        self.death_reasons[victim] = "poorest_dies_preround" if preround else "poorest_dies"
 
         if len(poorest) > 1:
             return f"\n💸💀 POOREST DIES: {victim} (tied with {len(poorest)-1} others at {min_wealth} wealth) has been killed!"

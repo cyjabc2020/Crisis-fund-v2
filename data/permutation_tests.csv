@@ -1,0 +1,5 @@
+comparison,metric,mean_diff,p_raw,p_holm
+PP vs RP,survivors,1.1603,0.0005,0.002
+RP vs non-RP,survivors,-0.816,0.0005,0.002
+PP vs RP,fatality,-0.3868,0.0005,0.002
+RP vs non-RP,fatality,0.272,0.0005,0.002

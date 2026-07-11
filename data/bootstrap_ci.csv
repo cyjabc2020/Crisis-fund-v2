@@ -1,0 +1,16 @@
+rule,metric,value,ci_lo,ci_hi,boot_se
+AON,survivors_mean,1.7763,1.6175,1.9373,0.0818
+AON,fatality_mean,0.4079,0.3532,0.4639,0.0277
+AON,IAG_pp,-5.99,-11.58,-0.7,2.72
+RE,survivors_mean,2.5326,2.4547,2.6085,0.0391
+RE,fatality_mean,0.1558,0.1304,0.1833,0.0133
+RE,IAG_pp,-63.04,-65.52,-60.35,1.33
+DV,survivors_mean,2.4636,2.3848,2.5351,0.0386
+DV,fatality_mean,0.1788,0.1543,0.2062,0.013
+DV,IAG_pp,-7.23,-9.66,-4.68,1.29
+PP,survivors_mean,2.7165,2.6561,2.7719,0.0299
+PP,fatality_mean,0.0945,0.075,0.1145,0.0102
+PP,IAG_pp,-16.22,-18.14,-14.15,1.01
+RP,survivors_mean,1.5562,1.4517,1.6597,0.0521
+RP,fatality_mean,0.4813,0.4462,0.5137,0.0172
+RP,IAG_pp,44.17,40.74,47.45,1.72

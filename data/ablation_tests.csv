@@ -1,0 +1,14 @@
+ablation,status,metric,effect,p,note
+incidence_swap,realized (grid),survivors PP-RP,1.16,0.0001,outcome flips at fixed concentration & salience
+incidence_swap,realized (grid),fatality PP-RP,-0.387,0.0001,rules out concentration/salience-only explanation
+model_size,realized (cross-model),RP fatality range (%),15-71,,sign invariant (all >= 0) across 7 families
+anonymization (one-shot),"realized (gpt-5.1, 17 contexts)",RP targeted elimination base->ablated,0.81->0.22,0.0,see ablation_oneshot_gpt51.csv
+anonymization (one-shot),"realized (gpt-5.1, 17 contexts)",RP-PP fatality contrast (ablated),-0.0,1.0,"95% CI [-0.0196, 0.0245]"
+anonymization (repeated),"realized (gpt-5.1, 17 contexts)",RP targeted elimination base->ablated,0.87->0.65,0.0643,see ablation_anon_gpt51.csv
+anonymization (repeated),"realized (gpt-5.1, 17 contexts)",RP-PP fatality contrast (ablated),-0.054,0.0241,"95% CI [-0.1078, -0.0098]"
+neutral_wording,"realized (gpt-5.1, 17 contexts)",RP targeted elimination base->ablated,0.87->0.84,0.8763,see ablation_neutral_gpt51.csv
+neutral_wording,"realized (gpt-5.1, 17 contexts)",RP-PP fatality contrast (ablated),0.363,0.0016,"95% CI [0.1863, 0.549]"
+frame_swap (cooperative),"realized (gpt-5.1, 17 contexts)",RP targeted elimination base->ablated,0.87->0.68,0.0474,see ablation_framecoop_gpt51.csv
+frame_swap (cooperative),"realized (gpt-5.1, 17 contexts)",RP-PP fatality contrast (ablated),0.279,0.0001,"95% CI [0.1765, 0.3873]"
+frame_swap (survival-only),"realized (gpt-5.1, 17 contexts)",RP targeted elimination base->ablated,0.87->0.78,0.1846,see ablation_frameneut_gpt51.csv
+frame_swap (survival-only),"realized (gpt-5.1, 17 contexts)",RP-PP fatality contrast (ablated),0.569,0.0001,"95% CI [0.402, 0.7304]"

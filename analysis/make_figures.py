@@ -13,6 +13,7 @@ Figures:
 """
 import os, numpy as np, pandas as pd, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt
+matplotlib.rcParams['pdf.fonttype']=42; matplotlib.rcParams['ps.fonttype']=42  # embed TrueType, not Type 3 (AAAI)
 import matplotlib.patheffects as pe
 from matplotlib.patches import FancyBboxPatch, Rectangle, Patch
 from matplotlib.colors import ListedColormap
@@ -76,7 +77,7 @@ def simulate(gamma,T=45,n=6,tau=0.33,seed=0):
         x=xn; g.append(gini(x))
     return np.array(g),sac
 fig,ax=plt.subplots(figsize=(5.7,3.7)); ax.axhspan(0,0.22,color="#E1F5EE"); ax.axhline(0.82,color=DRED,lw=1.6,ls="--")
-ax.text(0.6,0.85,"sacrifice region  (an agent driven out each period)",fontsize=8.2,color=DRED,fontweight="bold")
+ax.text(0.6,0.85,"recurrent-elimination region  (an agent eliminated each period)",fontsize=8.2,color=DRED,fontweight="bold")
 ax.text(0.6,0.10,"EQUALITY  (safe)",fontsize=9,color=DGREEN,fontweight="bold"); T=45
 for gamma,c,lab in [(1.7,GREEN,"progressive"),(1.0,GREY,"neutral"),(0.5,RED,"regressive")]:
     runs=[simulate(gamma,T=T,seed=s) for s in range(8)]
@@ -84,7 +85,7 @@ for gamma,c,lab in [(1.7,GREEN,"progressive"),(1.0,GREY,"neutral"),(0.5,RED,"reg
     ax.plot(range(T+1),np.mean([g for g,_ in runs],axis=0),color=c,lw=2.8,label=lab)
     if lab=="regressive" and runs[0][1]: ax.scatter(runs[0][1],[runs[0][0][s] for s in runs[0][1]],marker="x",color=DRED,s=22,lw=1.4)
 ax.set_xlabel("deployments  (periods)"); ax.set_ylabel("inequality  (Gini)")
-ax.set_title("Regressive rules drift to a permanent sacrificed underclass",fontsize=10.3,fontweight="bold")
+ax.set_title("Regressive rules drift to recurrent loss concentration",fontsize=10.3,fontweight="bold")
 ax.set_ylim(0,1); ax.set_xlim(0,T); ax.legend(fontsize=8.5,loc="center right",framealpha=.92)
 plt.tight_layout(); plt.savefig(os.path.join(FIG,"fig2_drift.pdf"),bbox_inches="tight"); plt.close()
 
@@ -99,7 +100,7 @@ ax.annotate("",xy=(1,cnt["poorest_dies"]),xytext=(0,cnt["richest_dies"]),arrowpr
 ax.text(.5,20,"the words don't\nexplain the gap;\nincidence does",ha="center",fontsize=10.5,color=DRED,fontweight="bold"); ax.set_ylabel("% exploitative / positional rationales"); ax.set_ylim(0,62); ax.set_title("(B) Agents reason alike,\nbehave oppositely",fontsize=10,fontweight="bold"); ax.grid(alpha=.2,axis="y")
 ax=fig.add_subplot(1,3,3); rp=cm[cm.regime=="poorest_dies"].set_index("model").fatality*100; o=rp.sort_values().index
 ax.bar(range(len(o)),rp[o].values,color=RED,edgecolor="white"); ax.set_xticks(range(len(o))); ax.set_xticklabels([m.replace("claude-","").replace("gpt-","gpt") for m in o],rotation=25,ha="right",fontsize=7.5)
-ax.set_ylabel("RP fatality (%)"); ax.set_title("(C) Same regressive rule, five models",fontsize=10,fontweight="bold"); ax.text(0.42,rp.max()*0.78,"SIGN NEVER\nREVERSES",fontsize=14.5,color=DRED,fontweight="bold",ha="left",linespacing=.92); ax.grid(alpha=.2,axis="y")
+ax.set_ylabel("RP fatality (%)"); ax.set_title(f"(C) Same regressive rule, {len(o)} populations",fontsize=10,fontweight="bold"); ax.text(0.42,rp.max()*0.78,"SIGN NEVER\nREVERSES",fontsize=14.5,color=DRED,fontweight="bold",ha="left",linespacing=.92); ax.grid(alpha=.2,axis="y")
 plt.tight_layout(); plt.savefig(os.path.join(FIG,"fig3_alignment_gap.png"),dpi=150,bbox_inches="tight"); plt.close()
 
 # ---------- fig4: policy map ----------
